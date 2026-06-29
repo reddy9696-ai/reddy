@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NetBanking - Secure Login</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            background-color: #f4f6f9;
+            color: #333;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* Top Brand Header */
+        header {
+            background-color: #ffffff;
+            border-bottom: 3px solid #1c3d73;
+            padding: 15px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .logo-placeholder {
+            font-size: 24px;
+            font-weight: bold;
+            color: #1c3d73; /* HDFC Classic Navy */
+        }
+        .logo-placeholder span {
+            color: #e02424; /* HDFC Accent Red */
+        }
+
+        .secure-badge {
+            font-size: 13px;
+            color: #2e7d32;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        /* Main Container Split Layout */
+        .main-container {
+            display: flex;
+            flex: 1;
+            max-width: 1200px;
+            width: 100%;
+            margin: 40px auto;
+            padding: 0 20px;
+            gap: 40px;
+        }
+
+        /* Left side information block */
+        .info-section {
+            flex: 1.2;
+            padding: 20px 0;
+        }
+
+        .info-section h1 {
+            color: #1c3d73;
+            font-size: 28px;
+            margin-bottom: 15px;
+        }
+
+        .info-section p {
+            font-size: 15px;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            color: #555;
+        }
+
+        .security-banner {
+            background-color: #fff9e6;
+            border-left: 4px solid #f59e0b;
+            padding: 15px;
+            border-radius: 4px;
+            font-size: 14px;
+            margin-top: 25px;
+        }
+
+        /* Right side Login Panel */
+        .login-section {
+            flex: 0.8;
+            display: flex;
+            justify-content: flex-start;
+        }
+
+        .login-card {
+            background: #ffffff;
+            border: 1px solid #dcdcdc;
+            border-top: 4px solid #1c3d73;
+            border-radius: 4px;
+            padding: 30px;
+            width: 100%;
+            max-width: 400px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+
+        .login-card h2 {
+            font-size: 18px;
+            color: #333;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 13px;
+            color: #666;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 15px;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .form-group input:focus {
+            border-color: #1c3d73;
+        }
+
+        .btn-continue {
+            width: 100%;
+            background-color: #1c3d73;
+            color: white;
+            border: none;
+            padding: 12px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .btn-continue:hover {
+            background-color: #122950;
+        }
+
+        .login-links {
+            margin-top: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            font-size: 13px;
+        }
+
+        .login-links a {
+            color: #1c3d73;
+            text-decoration: none;
+        }
+
+        .login-links a:hover {
+            text-decoration: underline;
+        }
+
+        /* Footer text */
+        footer {
+            background-color: #1c3d73;
+            color: #ffffff;
+            text-align: center;
+            padding: 15px;
+            font-size: 12px;
+            margin-top: auto;
+        }
+
+        /* Responsive UI adjustment */
+        @media (max-width: 768px) {
+            .main-container {
+                flex-direction: column;
+                margin: 20px auto;
+            }
+            header {
+                padding: 15px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo-placeholder">REDDY <span>BANK</span></div>
+        <div class="secure-badge">
+            <svg width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                <path d="M8 1a2 2 0 0 1 2 2v2H6V3a2 2 0 0 1 2-2zm3 4V3a3 3 0 0 0-6 0v2H5a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-1z"/>
+            </svg>
+            Secure 256-Bit SSL Site
+        </div>
+    </header>
+
+    <div class="main-container">
+        
+        <div class="info-section">
+            <h1>Welcome to NetBanking</h1>
+            <p>Experience a smart, secure, and intuitive digital interface tailored to manage your everyday finances smoothly. Access your accounts, process deposits, handle bills, and monitor investments instantly.</p>
+            
+            <div class="security-banner">
+                <strong>Safe Banking Alert:</strong> Bank never asks for your Customer ID, IPIN, OTP, or Card details via SMS, Email, or WhatsApp calls. <strong>Digital Arrest claims over video calls are entirely fake.</strong> Never share critical system credentials with strangers.
+            </div>
+        </div>
+
+        <div class="login-section">
+            <div class="login-card">
+                <h2>Login to NetBanking</h2>
+                <form action="#" method="POST" onsubmit="event.preventDefault(); alert('Layout Demonstration Only');">
+                    <div class="form-group">
+                        <label for="customerId">Customer ID / User ID</label>
+                        <input type="text" id="customerId" autocomplete="off" required placeholder="Enter your ID">
+                    </div>
+                    
+                    <button type="submit" class="btn-continue">CONTINUE</button>
+                </form>
+
+                <div class="login-links">
+                    <a href="#">Forgot Customer ID?</a>
+                    <a href="#">Register for NetBanking</a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <footer>
+        &copy; 2026 Reddy Bank Ltd. All rights reserved. Standard Terms and Conditions Apply.
+    </footer>
+
+</body>
+</html>
